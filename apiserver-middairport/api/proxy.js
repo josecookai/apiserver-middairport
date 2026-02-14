@@ -67,9 +67,8 @@ export default async function handler(req, res) {
   for (const [k, v] of incomingUrl.searchParams.entries()) {
     upstreamUrl.searchParams.append(k, v);
   }
-  if (!upstreamUrl.searchParams.has('key')) {
-    upstreamUrl.searchParams.set('key', apiKey);
-  }
+  // Always override client key to avoid bad local key leakage.
+  upstreamUrl.searchParams.set('key', apiKey);
 
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 30000);
